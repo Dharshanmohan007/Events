@@ -6,7 +6,6 @@ import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import { API_BASE } from "./apiConfig.js";
 import settlementTemplateRaw from "../templates/Settlement Form.html?raw";
-import logoSvgRaw from "../assets/logo-black.svg?raw";
 
 /**
  * Fetch both settlement endpoints in parallel.
@@ -111,16 +110,6 @@ function injectDataIntoTemplate(templateHtml, data) {
   // ── Replace the demo data objects with actual mapped data ───────────────
   let modified = templateHtml;
 
-  // Inject crisp vector logo into header
-  const styledLogoSvg = logoSvgRaw.replace(
-    /<svg\b/,
-    '<svg class="brand-logo" style="height: 34px; width: auto;"'
-  );
-  modified = modified.replace(
-    /<div class="logo"[^>]*>[\s\S]*?<\/div>/,
-    `<div class="logo" id="headerLogo">${styledLogoSvg}</div>`
-  );
-
   // Replace EXPENDITURE_CATEGORIES
   modified = modified.replace(
     /const EXPENDITURE_CATEGORIES = \[[\s\S]*?\];/,
@@ -198,7 +187,7 @@ document.addEventListener("DOMContentLoaded", function() {
   var refundedLabelEl = document.getElementById("refundedLabel");
   if (refundedStatusEl) {
     if (netClNum < 0) {
-      if (refundedLabelEl) refundedLabelEl.textContent = "Repay (To Institute) :";
+      if (refundedLabelEl) refundedLabelEl.textContent = "Return (To Institute) :";
       refundedStatusEl.textContent = Math.abs(netClNum).toLocaleString("en-IN");
     } else if (netClNum > 0) {
       if (refundedLabelEl) refundedLabelEl.textContent = "To be Received :";

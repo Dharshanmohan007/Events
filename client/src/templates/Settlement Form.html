@@ -63,6 +63,13 @@
         align-items: center;
         justify-content: center;
       }
+      .hd h1 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: bold;
+        line-height: 1.2;
+        text-align: center;
+      }
       .brand-logo {
         height: 34px;
         width: auto;
@@ -278,9 +285,11 @@
       Print / Save as PDF
     </button>
     <div class="page page-wrap">
-      <!-- Header box with logo + reference -->
+      <!-- Header box with title + reference -->
       <div class="hd">
-        <div class="logo" id="headerLogo"></div>
+        <div class="logo" id="headerLogo">
+          <h1>Sri Eshwar College of Engineering</h1>
+        </div>
         <div class="ref" id="cornerCode"></div>
       </div>
       <div class="st">Settlement Form</div>
@@ -612,7 +621,7 @@
           if (refundedStatusEl) {
             if (net < 0) {
               // Income exceeds expenditure: Money is refunded / returned to college
-              if (refundedLabelEl) refundedLabelEl.textContent = "Repay (To Institute) :";
+              if (refundedLabelEl) refundedLabelEl.textContent = "Return (To Institute) :";
               refundedStatusEl.textContent = Math.abs(net).toLocaleString("en-IN");
             } else if (net > 0) {
               // Expenditure exceeds income: Amount is to be received by faculty/organizer
@@ -704,7 +713,7 @@
 
           if (refundedStatusEl) {
             if (net < 0) {
-              if (refundedLabelEl) refundedLabelEl.textContent = "Repay (To Institute) :";
+              if (refundedLabelEl) refundedLabelEl.textContent = "Return (To Institute) :";
               refundedStatusEl.textContent = Math.abs(net).toLocaleString("en-IN");
             } else if (net > 0) {
               if (refundedLabelEl) refundedLabelEl.textContent = "To be Received :";
