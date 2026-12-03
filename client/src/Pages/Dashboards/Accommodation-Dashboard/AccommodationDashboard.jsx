@@ -7,7 +7,7 @@ import FeedbackRatings from '../../../Components/FeedbackRatings'
 import { useDepartmentFeedback } from '../../../api/feedbackApi'
 import { Download, Loader2, X } from 'lucide-react'
 import { toast } from 'react-toastify'
-import { generateAccommodationConsolidatedReportPdf } from '../../../utils/accommodationConsolidatedReportPdf'
+import { generateAccommodationConsolidatedReportExcel } from '../../../utils/accommodationConsolidatedReportExcel'
 
 // Accommodation Dashboard specific data
 import calendarFill from '../../../assets/calendarFill.svg'
@@ -136,8 +136,8 @@ const AccommodationDashboard = () => {
                 throw new Error(payload?.message || 'The accommodation report response has an unexpected format.')
             }
 
-            generateAccommodationConsolidatedReportPdf({ data: payload.data, fromDate: from, toDate: to })
-            toast.success('Accommodation consolidated report downloaded.')
+            generateAccommodationConsolidatedReportExcel({ data: payload.data, fromDate: from, toDate: to })
+            toast.success('Accommodation consolidated report downloaded as Excel.')
             setReportModalOpen(false)
         } catch (error) {
             console.error('Accommodation consolidated report generation failed:', error)

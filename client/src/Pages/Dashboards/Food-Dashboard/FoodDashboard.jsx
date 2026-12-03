@@ -7,7 +7,7 @@ import FeedbackRatings from '../../../Components/FeedbackRatings'
 import { useDepartmentFeedback, useIndividualFeedback } from '../../../api/feedbackApi'
 import { Download, X, Loader2 } from 'lucide-react'
 import { toast } from 'react-toastify'
-import { generateFoodConsolidatedReportPdf } from '../../../utils/foodConsolidatedReportPdf'
+import { generateFoodConsolidatedReportExcel } from '../../../utils/foodConsolidatedReportExcel'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -97,8 +97,8 @@ const FoodDashboard = () => {
                 throw new Error(payload?.message || payload?.error || 'Failed to fetch the food consolidated report.')
             }
 
-            generateFoodConsolidatedReportPdf({ data: payload?.data, fromDate: from, toDate: to })
-            toast.success('Food consolidated report downloaded.')
+            generateFoodConsolidatedReportExcel({ data: payload?.data, fromDate: from, toDate: to })
+            toast.success('Food consolidated report downloaded as Excel.')
             setReportModalOpen(false)
         } catch (error) {
             console.error('Food consolidated report generation failed:', error)
