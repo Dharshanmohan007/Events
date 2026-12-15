@@ -17,7 +17,6 @@ import {
   generateSettlementPdf,
   openSettlementFormInNewTab,
 } from "../../../utils/settlementPdfGenerator.js";
-import { generateSettlementPdf } from "../../../utils/settlementPdfGenerator.js";
 import {
   enrichEventAttendingDepartments,
   getIndividualDepartment,
